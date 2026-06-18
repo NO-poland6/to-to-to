@@ -227,7 +227,7 @@ html,body{margin:0;padding:0;}
   function store(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
   var state = {
     data:null, price:"", photo:null, photoLoading:false, photoSource:null, photoFailed:false, notice:null,
-    lastName:"", proxyUrl: load("apsk_proxy",""), apiKey: load("apsk_key","")
+    lastName:"", proxyUrl: (load("apsk_proxy","").trim() || "/api/generate"), apiKey: load("apsk_key","")
   };
   function hasCreds(){ return !!(state.proxyUrl || state.apiKey); }
 
